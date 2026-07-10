@@ -90,15 +90,17 @@ CORS_ALLOW_CREDENTIALS = True
 CORS_ALLOW_HEADERS = ['*']
 CORS_ALLOW_METHODS = ['*']
 
+# ---------- НАСТРОЙКИ EMAIL (GMAIL) ----------
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.mail.ru'
-EMAIL_PORT = 465
-EMAIL_USE_SSL = True
-EMAIL_HOST_USER = 'birge.kg@internet.ru'
-EMAIL_HOST_PASSWORD = 'ehS5mfQV6dNw5sZm6TEl'
-DEFAULT_FROM_EMAIL = 'birge.kg@internet.ru'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'birge.kgs@gmail.com'
+EMAIL_HOST_PASSWORD = 'yqoekboyvkhdescj'   # пароль приложения
+DEFAULT_FROM_EMAIL = 'birge.kgs@gmail.com'
 
-CELERY_BROKER_URL = 'redis://red-d989pb57vvec7397ud10:6379/0' 
+# ---------- НАСТРОЙКИ CELERY ----------
+CELERY_BROKER_URL = 'redis://red-d989pb57vvec7397ud10:6379/0'
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'Asia/Bishkek'
