@@ -15,7 +15,7 @@ from .models import (
     VerificationCode, ParticipantProfile, Skill, Event,
     Participation, ParticipantSkill
 )
-from .tasks import send_verification_email
+from .tasks import send_verification_email   # импорт задачи Celery
 
 def add_cors_headers(response):
     response['Access-Control-Allow-Origin'] = '*'
@@ -36,6 +36,7 @@ def send_verification_code(request):
     code = f"{random.randint(100000, 999999)}"
     VerificationCode.objects.create(email=email, code=code)
     print(f"📧 Код для {email}: {code}")
+    # Отправка письма асинхронно через Celery
     send_verification_email.delay(email, code)
     return add_cors_headers(Response({'message': 'Код отправлен на email'}))
 
