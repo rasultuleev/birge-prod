@@ -98,7 +98,7 @@ EMAIL_HOST_USER = 'birge.kg@internet.ru'
 EMAIL_HOST_PASSWORD = 'ehS5mfQV6dNw5sZm6TEl'
 DEFAULT_FROM_EMAIL = 'birge.kg@internet.ru'
 
-CELERY_BROKER_URL = 'redis://localhost:6379/0'  # замените после создания Redis на Render
+CELERY_BROKER_URL = 'redis://red-d989pb57vvec7397ud10:6379/0' 
 CELERY_ACCEPT_CONTENT = ['json']
 CELERY_TASK_SERIALIZER = 'json'
 CELERY_TIMEZONE = 'Asia/Bishkek'
